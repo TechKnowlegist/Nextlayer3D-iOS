@@ -14,7 +14,7 @@ struct TrackOrderView: View {
                 Button("Track Order") {
                     Task { await lookUp() }
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.nlPrimary)
                 .disabled(orderNumber.isEmpty || isLoading)
             }
 

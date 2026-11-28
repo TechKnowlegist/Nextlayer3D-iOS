@@ -44,7 +44,7 @@ struct AuthView: View {
                 Button(primaryButtonTitle) {
                     Task { await primaryAction() }
                 }
-                .buttonStyle(.glassProminent)
+                .buttonStyle(.nlPrimary)
                 .disabled(isLoading)
             }
 

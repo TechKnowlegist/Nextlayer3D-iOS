@@ -49,12 +49,12 @@ struct CheckoutView: View {
                         Text("Pay \(String(format: "$%.2f", cart.total))")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.nlPrimary)
                 } else {
                     Button(isPreparingPayment ? "Preparing payment…" : "Continue to Payment") {
                         Task { await preparePayment() }
                     }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.nlPrimary)
                     .disabled(isPreparingPayment || !formIsValid)
                 }
             }

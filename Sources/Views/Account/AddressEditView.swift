@@ -35,7 +35,7 @@ struct AddressEditView: View {
             Button(isSaving ? "Saving…" : "Save Address") {
                 Task { await save() }
             }
-            .buttonStyle(.glassProminent)
+            .buttonStyle(.nlPrimary)
             .disabled(isSaving || !formIsValid)
         }
         .navigationTitle("New Address")
