@@ -144,7 +144,11 @@ enum OrderService {
     }
 
     static func uploadProgressPhoto(orderId: String, data: Data) async throws -> String {
-        let key = "progress-photos/\(orderId)/\(UUID().uuidString).jpg"
+        // Must live under order-progress-photos/* — that's the actual path
+        // the deployed storage rules grant Admin-group write access to.
+        // Anything else is silently denied by the backend regardless of
+        // what this app's own code assumes.
+        let key = "order-progress-photos/\(orderId)/\(UUID().uuidString).jpg"
         return try await Amplify.Storage.uploadData(path: .fromString(key), data: data).value
     }
 }
