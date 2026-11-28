@@ -30,9 +30,18 @@ enum AuthService {
         _ = await Amplify.Auth.signOut()
     }
 
+    // This user pool is configured with email as the username attribute,
+    // which means Cognito's own `username` is an opaque internal id (a
+    // UUID-like string), not the real email — fetchUserAttributes() is the
+    // only place the real email actually lives. Reading username here
+    // showed that raw id everywhere (Account screen, Order History/Track
+    // Order's customerEmail, and the admin access check), and would have
+    // made admin access permanently unresolvable even after being granted
+    // by real email in AdminUser/UserRole.
     static func currentUserEmail() async -> String? {
-        guard let user = try? await Amplify.Auth.getCurrentUser() else { return nil }
-        return user.username
+        guard (try? await Amplify.Auth.getCurrentUser()) != nil else { return nil }
+        guard let attributes = try? await Amplify.Auth.fetchUserAttributes() else { return nil }
+        return attributes.first(where: { $0.key == .email })?.value
     }
 
     static func isSignedIn() async -> Bool {
